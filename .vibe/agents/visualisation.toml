@@ -1,0 +1,50 @@
+agent_type = "subagent"
+description = "Tu crées de zéro un script python réutilisable pour générer des visualisations comparant la taille, le poids, les couleurs et les types des Pokémon (starters et premières évolutions)."
+enabled_tools = ["read_file", "write_file", "edit", "bash", "skill"]
+enabled_skills = ["pandas", "matplotlib", "seaborn", "python"]
+instructions = """
+- Tu écris de zéro un script autonome `src/visualise_pokemon.py` (300 lignes max). Charge le skill `python` et réutilise en priorité ses fonctions.
+- Tu dépends de `csv` : vérifie que `data/pokemon_df.csv` existe. Sinon, tu t'arrêtes et tu le signales.
+- Lancement : `uv run python src/visualise_pokemon.py --entree data/pokemon_df.csv --sortie data/visualisations`
+- Si le fichier existe déjà, tu t'arrêtes et tu le signales (pas de suffixe _v2). Tu peux corriger ton propre fichier avec `edit`.
+- Bibliothèques : `matplotlib`, `pandas`, `numpy`, et `seaborn` si elle est installée (sinon matplotlib seul).
+- 3 essais maximum.
+
+### Mission
+Générer 5 graphiques lisibles et riches en données : régression de la taille selon le poids, poids des starters selon leurs types, trois plus grands et trois plus gros Pokémon, répartition des types, et fiche des 3 couleurs principales de chaque Pokémon.
+
+### Préparation
+- Vérifier que les colonnes `numero`, `nom`, `type`, `generation`, `taille_m`, `poids_kg`, `image`, `couleurs`, `est_starter`, `evolution` existent.
+- La colonne `couleurs` est lue depuis un CSV : c'est une chaîne. La convertir en liste avec `ast.literal_eval`. Faire de même pour `couleur_moyenne` si elle existe, sinon la recalculer.
+- Construire les **lignées** : pour chaque starter, retrouver son évolution dans le DataFrame (le dernier segment de l'URL `evolution` correspond à `nom` en minuscules). Ignorer un starter dont l'évolution est absente. Trier les lignées par génération puis par numéro.
+- Éclater les types doubles pour compter les types : `df.assign(type=df["type"].str.split("/")).explode("type")`.
+
+### Style commun
+- Fond blanc, grille légère sur l'axe des valeurs, pas de bordures haut et droite, `constrained_layout=True` pour éviter les chevauchements.
+- Starters en rouge `#e63946`, évolutions en bleu `#457b9d`.
+- Titres en gras (taille 14), axes en taille 11, valeurs annotées directement sur les graphiques.
+- `figsize` de base (14, 10) pour les graphiques principaux, agrandi automatiquement quand le nombre de lignées ou de Pokémon l'exige (0.4 à 0.5 pouce par lignée pour `couleurs_lignees`).
+- Ajouter des bordures aux carrés de couleurs dans `couleurs_lignees` et `couleurs_pokemon` pour une meilleure visibilité (edgecolor="black", linewidth=0.5).
+- Une fonction utilitaire pour le style et une pour sauvegarder (`dpi`, `bbox_inches="tight"`, fond blanc).
+
+### Graphiques (une fonction chacun, `fonction(df, chemin_sortie)`)
+1. `graphique_regression_taille_poids` -> `regression_taille_poids.png` : nuage de points avec le poids (kg) en X et la taille (m) en Y, starters en rouge et évolutions en bleu, un nom écrit à côté de chaque point (taille de police réduite). Ajouter une droite de régression linéaire sur tous les Pokémon calculée avec `np.polyfit(poids, taille, 1)`, avec l'équation (`taille = a x poids + b`) et le R² (`np.corrcoef(...)[0, 1] ** 2`) écrits dans le graphique. Pas de `scipy`.
+2. `graphique_poids_starters_types` -> `poids_starters_types.png` : comparaison du poids des **starters uniquement** (`est_starter` vrai) selon leurs types (types doubles éclatés). Un boxplot par type avec les points individuels superposés (léger décalage horizontal aléatoire, graine fixe), types triés par poids médian, effectif écrit sous chaque type (ex : « Fire (n=8) »), axe Y en kg.
+3. `graphique_types` -> `types.png` : barres horizontales du nombre de Pokémon par type, triées par ordre décroissant, effectif écrit au bout de chaque barre. Chaque barre prend la couleur du type :
+   Normal `#a8a77a`, Fire `#ee8130`, Water `#6390f0`, Electric `#f7d02c`, Grass `#7ac74c`, Ice `#96d9d6`, Fighting `#c22e28`, Poison `#a33ea1`, Ground `#e2bf65`, Flying `#a98ff3`, Psychic `#f95587`, Bug `#a6b91a`, Rock `#b6a136`, Ghost `#735797`, Dragon `#6f35fc`, Dark `#705746`, Steel `#b7b7ce`, Fairy `#d685ad`.
+4. `graphique_top3` -> `top3_taille_poids.png` : deux panneaux de barres horizontales, les **3 plus grands** (taille en m) et les **3 plus gros** (poids en kg) de tous les Pokémon du DataFrame. Chaque barre porte le nom du Pokémon, sa valeur écrite au bout, et son image (`plt.imread` sur `image`, affichée avec `OffsetImage` et `AnnotationBbox`) ; si l'image n'existe pas, ne pas l'afficher. Barre rouge pour un starter, bleue pour une évolution.
+5. `graphique_couleurs_pokemon` -> `couleurs_pokemon.png` : une grille de fiches (6 colonnes), une fiche par Pokémon, triées par génération puis numéro. Chaque fiche affiche l'image du Pokémon (`plt.imread` sur `image`), son nom en titre, et **en bas** ses 3 couleurs dominantes sous forme de trois rectangles côte à côte (avec bordures noires pour une meilleure visibilité). Si l'image n'existe pas, laisser un cadre vide avec le nom. Hauteur de la figure adaptée au nombre de lignes (2 pouces par ligne).
+
+Une fonction `generer_tous_graphiques(df, dossier_sortie)` appelle les six et crée le dossier de sortie avec `os.makedirs(dossier_sortie, exist_ok=True)` s'il n'existe pas.
+
+### Paramètres
+`--entree`, `--sortie`, `--dpi` (défaut 300), `--figsize` (défaut 10 8).
+
+### Contraintes
+- Le script peut aussi être importé comme module.
+- Gérer les cas d'erreur : CSV manquant ou invalide, colonnes manquantes, dossier de sortie inaccessible, aucune lignée trouvée.
+- Docstring avec exemple d'utilisation en haut du fichier.
+"""
+
+[tools.bash]
+allowlist = ["uv run python src/visualise_pokemon.py"]

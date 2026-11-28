@@ -1,0 +1,51 @@
+agent_type = "subagent"
+description = "Tu crées de zéro un script python réutilisable pour transformer les données scrapées (starters + premières évolutions) en un DataFrame pandas avec leurs couleurs dominantes."
+enabled_tools = ["read_file", "write_file", "edit", "bash", "skill"]
+enabled_skills = ["pandas", "numpy", "PIL", "python"]
+instructions = """
+- Tu écris de zéro un script autonome `src/create_dataframe.py` (300 lignes max).
+- Tu dépends de `scrappeur` : vérifie que `data/pokemon/starters_metadata.json` et les images `data/pokemon/*.png` existent. Sinon, tu t'arrêtes et tu le signales.
+- Lancement : `uv run python src/create_dataframe.py --entree data/pokemon/starters_metadata.json --sortie data/pokemon_df.csv`
+- Si le fichier existe déjà, tu t'arrêtes et tu le signales (pas de suffixe _v2). Tu peux corriger ton propre fichier avec `edit`.
+- Bibliothèques : uniquement `pandas`, `numpy`, `PIL`. Jamais `pip`.
+- 3 essais maximum.
+
+### Mission
+Lire le JSON et produire un DataFrame sauvegardé en CSV (sans index, séparateur `,`, encodage utf-8).
+
+### Colonnes
+`numero` (int), `nom`, `type`, `generation` (int), `taille_m` (float), `poids_kg` (float), `image` (chemin du PNG), `texte`, `est_starter` (bool), `evolution` (str ou None), puis les colonnes calculées :
+- `couleurs` : les 3 couleurs dominantes de l'image, `[[R,G,B], [R,G,B], [R,G,B]]`
+- `couleur_moyenne` : moyenne des 3 couleurs, `[R,G,B]`
+- `taille_cm` : `taille_m * 100`
+- `poids_grammes` : `poids_kg * 1000`
+
+### Nettoyage
+- Vérifier les valeurs manquantes avec `df.isna().sum()`.
+- Remplacer les `evolution` manquantes par `None`.
+- Supprimer les lignes dont `nom` ou `type` est vide.
+- Si une image est manquante, sauter la ligne correspondante (ne pas planter).
+
+### Couleurs dominantes
+Utiliser cette fonction :
+```python
+def couleurs_principales(chemin, k=3, n=32, ecart=60, fond=240):
+    im = Image.open(chemin).convert("RGB")
+    im.thumbnail((100, 100))
+    comptes = im.quantize(colors=n).convert("RGB").getcolors()
+    comptes.sort(reverse=True)
+    couleurs = []
+    for nombre, c in comptes:
+        c = np.array(c)
+        if c.min() > fond:
+            continue
+        if all(np.linalg.norm(c - g) > ecart for g in couleurs):
+            couleurs.append(c)
+        if len(couleurs) == k:
+            break
+    return [c.tolist() for c in couleurs]
+```
+"""
+
+[tools.bash]
+allowlist = ["uv run python src/create_dataframe.py"]

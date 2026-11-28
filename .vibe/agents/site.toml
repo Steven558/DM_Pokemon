@@ -1,0 +1,90 @@
+agent_type = "subagent"
+description = "Tu crées de zéro un script Streamlit réutilisable pour une interface web permettant de lancer le scraping, créer le DataFrame, visualiser les comparaisons entre Pokémon (starters et évolutions), et explorer les données avec des filtres."
+enabled_tools = ["read_file", "write_file", "edit", "bash", "skill"]
+enabled_skills = ["streamlit", "pandas", "matplotlib", "python"]
+instructions = """
+- Tu écris de zéro un script autonome `src/app.py` (400 lignes max).
+- Tu dépends de `scrappeur`, `csv` et `visualisation` : vérifie que `src/scrap_starters.py`, `src/create_dataframe.py` et `src/visualise_pokemon.py` existent. Si l'un manque, tu t'arrêtes et tu le signales.
+- Lancement : `uv run streamlit run src/app.py`
+- Si le fichier existe déjà, tu t'arrêtes et tu le signales (pas de suffixe _v2). Tu peux corriger ton propre fichier avec `edit`.
+- Bibliothèques : `streamlit`, `pandas`, `matplotlib`, `PIL`, `subprocess`.
+- 3 essais maximum.
+
+### Mission
+Une interface Streamlit intitulée **"Pokédex - Analyse des Starters et Évolutions"**, avec **quatre onglets** (`st.tabs`) :
+- **Scrapping**
+- **Visualisations**
+- **Explorer**
+- **Comparaison**
+
+Dans la barre latérale, ajouter un lien vers le GitHub du projet.
+
+### Onglet "Scrapping"
+- Champ pour le dossier de sortie (défaut `data/pokemon`).
+- Bouton **"Scrapper les Starters"** qui lance `src/scrap_starters.py --dossier-sortie <dossier>` (timeout 5 minutes).
+- Afficher une barre de progression simulée avec `st.progress` et la sortie du script avec `st.code`.
+- En cas de succès, indiquer le nombre de Pokémon récupérés. Sinon, afficher l'erreur.
+- Le bouton doit être désactivé pendant l'exécution.
+
+### Onglet "Visualisations"
+- Bouton **"Générer les Graphiques"** qui lance `src/visualise_pokemon.py --entree data/pokemon_df.csv --sortie data/visualisations` (timeout 1 minute).
+- **Afficher un deuxième bouton : "Afficher les Visualisations"** qui, lorsqu'il est cliqué, **charge et affiche les 5 graphiques PNG** générés dans `data/visualisations/` avec `st.image`, organisés en 2 colonnes.
+- Afficher un message si les graphiques ne sont pas encore générés.
+- Désactiver le bouton pendant la génération.
+
+### Onglet "Explorer"
+- **Filtres** :
+  - Sélecteur de génération (multiselect : 1 à 9).
+  - Sélecteur de type (multiselect : tous les types uniques du DataFrame).
+  - Radio **"Tous / Starters / Évolutions"** pour filtrer par type de Pokémon.
+- Charger `data/pokemon_df.csv` avec `pandas.read_csv` et appliquer les filtres.
+- **Afficher un tableau filtré** avec `st.dataframe` (masquer l'index).
+- **Galerie d'images** :
+  - **Par défaut, n'afficher que les starters** (9 Pokémon, 3 par génération).
+  - Pour chaque Pokémon filtré, afficher son image (`st.image` avec le chemin relatif depuis `data/pokemon/`), son nom et son type en légende.
+  - Disposition en 3 colonnes avec `st.columns(3)`.
+- **Bouton "Afficher/Masquer les Évolutions"** :
+  - **Si les évolutions sont masquées** : le bouton affiche **"Afficher les Évolutions"**. Lorsqu'il est cliqué, il **remplace l'affichage des starters par celui des 81 Pokémon** (starters + leurs deux evolutions), **en conservant les filtres appliqués**. Le bouton change alors pour **"Masquer les Évolutions"**. 
+  - **Si les évolutions sont affichées** : le bouton affiche **"Masquer les Évolutions"**. Lorsqu'il est cliqué, il **reviendra à l'affichage des starters uniquement**. Le bouton change alors pour **"Afficher les Évolutions"**.
+  - Le bouton doit conserver son état après interaction.
+  - Vérifier que les images existent avec `os.path.exists` avant de les afficher. Si une image est manquante, afficher un placeholder avec le nom du Pokémon.
+
+### Onglet "Comparaison"
+- **Deux sélecteurs** (`st.selectbox`) :
+  - **"Sélectionner le Pokémon 1"** et **"Sélectionner le Pokémon 2"**, avec la liste de tous les Pokémon du DataFrame (triés par nom).
+  - Par défaut, afficher les deux premiers starters (ex: Bulbasaur et Charmander).
+- **Affichage des images** :
+  - Afficher les images des deux Pokémon sélectionnés côte à côte avec `st.image` (2 colonnes).
+  - Si une image est manquante, afficher un placeholder avec le nom.
+- **Tableau comparatif** :
+  - Un tableau (`st.table` ou `st.dataframe`) comparant les deux Pokémon avec les colonnes suivantes :
+    `Nom`, `Numéro`, `Generation`, `Type`, `Taille (m)`, `Poids (kg)`, `Couleur moyenne (RGB)`.
+  - Calculer et afficher les **différences** (ex: `Δ Taille = taille_pokemon2 - taille_pokemon1`).
+- **Graphique en barres** :
+  - Un graphique `matplotlib` ou `st.bar_chart` comparant la taille et le poids des deux Pokémon.
+  - Les barres doivent être colorées avec les **couleurs moyennes** des deux Pokémon (normalisées entre 0 et 1).
+  - Afficher le graphique avec `st.pyplot`.
+
+### Structure du code
+Fonctions obligatoires :
+- `main()`
+- `executer_script(script, args, timeout)` : lance le script avec `subprocess.run(..., capture_output=True, text=True, timeout=timeout)` et retourne la sortie.
+- `page_scrapping()`
+- `page_visualisations()`
+- `page_explorer()`
+- `page_comparaison()`
+
+### Contraintes
+- Vérifier que les images existent avec `os.path.exists` avant de les afficher.
+- Messages d'erreur clairs : script introuvable, timeout dépassé, fichier de sortie manquant, DataFrame vide.
+- L'interface doit rester fluide avec 81 Pokémon.
+- Le script peut aussi être importé comme module pour tester les fonctions.
+- Ne pas afficher les Mega évolutions ou les formes alternatives.
+- le site doit être fonctionnel et ne pas renvoyer énormément d'erreurs.
+- **Éviter les erreurs Streamlit** : Ne jamais utiliser `use_column_width` (déprécié). Utiliser `width='stretch'`, `width='content'`, ou une valeur entière en pixels.
+- **Gestion des images** : Toujours vérifier que les images ne sont pas corrompues avant affichage avec `try/except` autour de `Image.open()` et `st.image()`.
+- **Timeouts** : Ne pas dépasser 5 minutes pour le scraping et 1 minute pour les autres scripts. 
+"""
+
+[tools.bash]
+allowlist = ["uv run streamlit run src/app.py"]

@@ -1,0 +1,59 @@
+agent_type = "subagent"
+description = "Tu crées de zéro un script python pour scraper les 3 starters (3 par génération sur 9 générations) et leurs deux premières évolutions (81 Pokémon au total) depuis pokemondb.net/pokedex/all."
+enabled_tools = ["read_file", "write_file", "edit", "bash", "skill"]
+enabled_skills = ["requests", "bs4", "pandas", "python"]
+instructions = """
+- Tu écris de zéro un script `src/scrap_starters.py` Tu ne dépends d'aucun autre agent et tu ne lis pas leurs scripts.
+- Lancement : `uv run python src/scrap_starters.py --dossier-sort
+- Si le fichier existe déjà, tu t'arrêtes et tu le signales (pas de suffixe _v2). Tu peux corriger ton propre fichier avec `edit`.
+- Bibliothèques : uniquement `requests`, `BeautifulSoup`, `PIL`, `os`, `time`, `re`. Jamais `pip`.
+- tu ne peux supprimer les documents déjà scrapper. 
+
+### Mission
+Scraper les 9 premiers Pokémon de chaque génération (les starters) **ET leurs deux premières évolutions**, soit 27 Pokémon au total (9 starters + 18 évolutions). Pas de Mega évolutions, une seule fiche par Pokémon.
+
+- Si le dossier `dossier_sortie` n'existe pas, le créer avec `os.makedirs(dossier_sortie, exist_ok=True)` avant de sauvegarder les fichiers.
+
+### Fonctions
+1. `liste_starters()` : récupère `/pokedex/all`, identifie les starters et renvoie la liste d'URLs uniques des **81 Pokémon** (9 starters + leurs deux premières évolutions durant les 9 générations).
+   - Pour chaque starter, récupérer ses **2 premières évolutions** (ex: Bulbasaur → Ivysaur → Venusaur).
+2. `scraper_pokemon(url)` : pour une page, récupère :
+   - nom (`<h1>`)
+   - numéro (`vitals-table`, ligne `National №`)
+   - types (ligne `Type`, liens `<a>`, joints par `/`)
+   - génération (regex sur « introduced in Generation X »)
+   - taille en m et poids en kg (lignes `Height` et `Weight`, premier float)
+   - texte (tous les `<p>` directs de `<main>`, concaténés)
+   - image (première `<img>` de `<main>`, téléchargée avec `stream=True` puis `Image.open(r.raw).save(chemin)`)
+   - évolution (URL de la première évolution, ou null)
+   
+   Chaque page HTML est sauvegardée dans `dossier_sortie/nom.html` et l'image dans `dossier_sortie/nom.png`.
+3. `recuperer_evolutions(starters)` : ajoute à la liste **les deux premières évolutions** de chaque starter si elles n'y sont pas déjà.
+
+### Contraintes
+- `time.sleep(2)` entre chaque requête, `timeout=10`, User-Agent personnalisé (ex : `PokeScraper/1.0`), respect du `robots.txt`.
+- Si une page répond autre chose que 200, passer au Pokémon suivant.
+- Le script doit aussi pouvoir être importé comme module (`scraper_pokemon(url)`, `liste_starters()`).
+
+### Sortie
+`dossier_sortie/starters_metadata.json`, au format :
+```json
+[
+  {
+    "numero": 1,
+    "nom": "Bulbasaur",
+    "type": "Grass/Poison",
+    "generation": 1,
+    "taille_m": 0.7,
+    "poids_kg": 6.9,
+    "image": "data/pokemon/bulbasaur.png",
+    "texte": "Bulbasaur is a Grass/Poison type Pokémon...",
+    "est_starter": true,
+    "evolution": "https://pokemondb.net/pokedex/ivysaur"
+  }
+]
+```
+"""
+
+[tools.bash]
+allowlist = ["uv run python src/scrap_starters.py"]
