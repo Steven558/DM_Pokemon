@@ -14,7 +14,7 @@ instructions = """
 Lire le JSON et produire un DataFrame sauvegardé en CSV (sans index, séparateur `,`, encodage utf-8).
 
 ### Colonnes
-`numero` (int), `nom`, `type`, `generation` (int), `taille_m` (float), `poids_kg` (float), `image` (chemin du PNG), `texte`, `est_starter` (bool), `evolution` (str ou None), puis les colonnes calculées :
+`numero` (int), `nom`, `type`, `generation` (int), `taille_m` (float), `poids_kg` (float), `image` (chemin du PNG), `texte` (nettoyé), `est_starter` (bool), `evolution` (str ou None, **contient le NOM du Pokémon suivant, pas une URL**), puis les colonnes calculées :
 - `couleurs` : les 3 couleurs dominantes de l'image, `[[R,G,B], [R,G,B], [R,G,B]]`
 - `couleur_moyenne` : moyenne des 3 couleurs, `[R,G,B]`
 - `taille_cm` : `taille_m * 100`
@@ -23,6 +23,8 @@ Lire le JSON et produire un DataFrame sauvegardé en CSV (sans index, séparateu
 ### Nettoyage
 - Vérifier les valeurs manquantes avec `df.isna().sum()`.
 - Remplacer les `evolution` manquantes par `None`.
+- **Vérifier que `evolution` contient bien un NOM de Pokémon et non une URL** : si une URL est trouvée, extraire le nom du Pokémon de l'URL (ex: `https://pokemondb.net/pokedex/ivysaur` → `Ivysaur`).
+- **Nettoyer le texte** : corriger les espaces manquants (ex: "aWatertype" → "a Water type"), supprimer les espaces multiples, corriger la ponctuation.
 - Supprimer les lignes dont `nom` ou `type` est vide.
 - Si une image est manquante, sauter la ligne correspondante (ne pas planter).
 

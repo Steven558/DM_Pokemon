@@ -230,6 +230,8 @@ def scraper_pokemon(url: str, dossier_sortie: str) -> dict | None:
     if main:
         for p in main.find_all("p", recursive=False):
             text = p.get_text(" ", strip=True)
+            # Nettoyer le texte : corriger les espaces manquants (ex: "aWatertype" → "a Water type")
+            text = re.sub(r'([a-z])([A-Z])', r'\1 \2', text)
             # Nettoyer le texte : remplacer les sauts de ligne et espaces multiples
             text = re.sub(r'\s+', ' ', text).strip()
             # Corriger les espaces avant les points, virgules, etc.
@@ -262,8 +264,8 @@ def scraper_pokemon(url: str, dossier_sortie: str) -> dict | None:
         except Exception as e:
             print(f"Erreur lors du téléchargement de l'image pour {nom}: {e}")
     
-    # Extraire l'évolution (URL de la première évolution)
-    evolution_url = None
+    # Extraire l'évolution (NOM de la première évolution suivante, pas une URL)
+    evolution = None
     current_name = url.split("/")[-1].lower() if url else None
     
     # Définir les chaînes d'évolution
@@ -297,21 +299,21 @@ def scraper_pokemon(url: str, dossier_sortie: str) -> dict | None:
         "quaxly": ["quaxwell", "quaquaval"],
     }
     
-    # Trouver l'évolution suivante dans la chaîne
+    # Trouver l'évolution suivante dans la chaîne (retourner le NOM, pas l'URL)
     if current_name:
         for starter, evo_list in starter_evolutions.items():
             if current_name == starter.lower():
-                evolution_url = f"{BASE_URL}/pokedex/{evo_list[0]}" if evo_list else None
+                evolution = evo_list[0].capitalize() if evo_list else None
                 break
             elif current_name == evo_list[0].lower():
                 if len(evo_list) > 1:
-                    evolution_url = f"{BASE_URL}/pokedex/{evo_list[1]}"
+                    evolution = evo_list[1].capitalize()
                 else:
-                    evolution_url = None
+                    evolution = None
                 break
     
     # Si on n'a pas trouvé via la liste, essayer depuis la page
-    if evolution_url is None:
+    if evolution is None:
         evolution_section = soup.find("h2", string=re.compile(r"Evolution", re.IGNORECASE))
         if evolution_section:
             parent = evolution_section.find_next("div")
@@ -320,19 +322,18 @@ def scraper_pokemon(url: str, dossier_sortie: str) -> dict | None:
                 for link in links:
                     href = link["href"]
                     if href.startswith("/pokedex/"):
-                        evolution_href = f"{BASE_URL}{href}"
-                        evol_name = evolution_href.split("/")[-1].lower()
+                        evol_name = href.split("/")[-1].lower()
                         
                         # Utiliser la liste des starters et leurs évolutions pour déterminer l'ordre
                         for starter, evo_list in starter_evolutions.items():
                             if current_name == starter.lower() and evol_name == evo_list[0].lower():
-                                evolution_url = evolution_href
+                                evolution = evo_list[0].capitalize()
                                 break
                             elif current_name == evo_list[0].lower() and evol_name == evo_list[1].lower():
-                                evolution_url = evolution_href
+                                evolution = evo_list[1].capitalize()
                                 break
                         
-                        if evolution_url:
+                        if evolution:
                             break
     
     # Sauvegarder la page HTML
@@ -362,7 +363,7 @@ def scraper_pokemon(url: str, dossier_sortie: str) -> dict | None:
         "image": relative_image_path,
         "texte": texte,
         "est_starter": est_starter,
-        "evolution": evolution_url,
+        "evolution": evolution,
     }
     
     return result

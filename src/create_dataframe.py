@@ -127,8 +127,46 @@ def main():
         sys.exit(1)
 
     # Nettoyage des données
+    
+    # Vérifier que 'evolution' contient bien un NOM de Pokémon et non une URL
+    def nettoyer_evolution(evol):
+        if pd.isna(evol) or evol is None:
+            return None
+        # Si c'est une URL, extraire le nom du Pokemon
+        if isinstance(evol, str) and ("https://" in evol or "pokemondb.net" in evol):
+            # Extraire le dernier partie de l'URL
+            parts = evol.split("/")
+            if len(parts) > 0:
+                nom_evol = parts[-1].lower()
+                # Capitaliser le nom
+                return nom_evol.capitalize()
+        return evol
+    
+    # Appliquer le nettoyage
+    df["evolution"] = df["evolution"].apply(nettoyer_evolution)
+    
     # Remplacer les valeurs manquantes dans 'evolution' par None
     df["evolution"] = df["evolution"].fillna(value=None)
+    
+    # Nettoyer le texte
+    def nettoyer_texte(texte):
+        if pd.isna(texte) or texte is None:
+            return None
+        import re
+        # Corriger les espaces manquants (ex: "aWatertype" → "a Water type")
+        texte = re.sub(r'([a-z])([A-Z])', r'\1 \2', texte)
+        # Supprimer les espaces multiples
+        texte = re.sub(r'\s+', ' ', texte)
+        # Corriger les espaces avant la ponctuation
+        texte = re.sub(r'\s+([.,!?;:])', r'\1', texte)
+        # Ajouter des espaces après les points si manquant
+        texte = re.sub(r'(\.)([A-Z])', r'\1 \2', texte)
+        # Corriger les espaces avant les apostrophes et guillemets
+        texte = re.sub(r'\s+([\'"])', r'\1', texte)
+        return texte.strip()
+    
+    # Appliquer le nettoyage du texte
+    df["texte"] = df["texte"].apply(nettoyer_texte)
 
     # Supprimer les lignes où 'nom' ou 'type' est vide
     df = df.dropna(subset=["nom", "type"])

@@ -54,7 +54,7 @@ Scraper les starters (9 premiers Pokémon de chaque génération, donc les start
 ### Agent `site`
 - **Mission** : Créer une interface **Streamlit** qui lance les trois étapes précédentes et permet d'explorer les données.
 - **Exigences** :
-  - Cinq onglets : Scrapping, DataFrame, Visualisations, Explorer, Comparaison.
+  - six onglets : Scrapping, DataFrame, Visualisations, Explorer, Comparaison, qui es-tu?.
   - Les scripts sont lancés avec `subprocess` et leurs logs sont affichés dans l'interface.
   - Vérifier que les images existent avant de les afficher.
 
