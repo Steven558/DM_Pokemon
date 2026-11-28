@@ -57,3 +57,4 @@ Scraper les 9 premiers Pokémon de chaque génération (les starters) **ET leurs
 
 [tools.bash]
 allowlist = ["uv run python src/scrap_starters.py"]
+ers.py"]
