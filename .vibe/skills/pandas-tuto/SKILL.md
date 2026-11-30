@@ -1,5 +1,5 @@
 ---
-name: pandas-tuto
+name: pandas
 description: Cette skill se charge lorsque l'agent analyste doit créer son fichier python. 
 ---
 
