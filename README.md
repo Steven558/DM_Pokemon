@@ -6,22 +6,22 @@ Le but de ce système agentique est de faire tourner 4 sous-agents, pour créer 
 
 Chaque agent écrit son propre script python dans src/. 
 
-Agent scrappeur
+# Agent scrappeur
 L'agent scrappeur est le premier à être appelé. Il récupère tous les starters, à partir d'un script python (src/scrap_starters.py). Il doit utiliser BeautifulSoup et requests en priorité pour écrire le script. Il récupère les 9 premiers pokémon de chaque génération (starters + les deux évolutions.) Il est créé pour avoir un sous-agent qui se concentre sur le scrapping, qui est une tâche énergivore. De plus, la création d'un sous-agent qui ne fait que scrapper me permet de pouvoir vérifier plus facilement si le scrapping est réussi, et contient bien tout ce que j'ai demandé.
 
-Agent csv
+# Agent csv
 Puis, j'ai décidé de créer un agent csv.toml. Cet agent crée un script (src/create_dataframe.py) qui récupère les données des fichiers json produits par l'agent scrappeur, et crée un DataFrame avec la librairie pandas. Il récupère aussi les couleurs des pokémons, en réutilisant les fonctions vues dans les anciens exercices, mais surtout dans le DM. Cet agent se concentre sur cette seule mission, pour avoir un DataFrame complet et me permettre d'avoir le contrôle sur la création du DataFrame. Si l'agent scrappeur ou l'agent csv ne produit pas les résultats convenus, la décomposition me permet plus facilement d'arrêter le système pour modifier ou reprendre. Décomposer ainsi les étapes me permet d'arrêter le système dès que les résultats ne me conviennent pas, sans avoir à devoir tout recommencer. Si le scrapping est réussi, je n'ai qu'à relancer l'agent csv.toml pour le DataFrame au cas où.
 
-Agent visualisation
+# Agent visualisation
 L'agent visualisation lit le CSV produit par l'agent csv et génère les graphiques dans data/visualisations/ à partir d'un script (src/visualise_pokemon.py) : régression de la taille selon le poids, poids des starters selon leurs types, trois plus grands et trois plus gros pokémons, répartition des types, couleurs des pokémons. Il est séparé de l'agent csv parce que les graphiques demandent beaucoup d'itérations (lisibilité, couleurs, annotations) : je peux les refaire autant de fois que nécessaire sans refaire le scrapping ni le DataFrame.
 
-Agent site
+# Agent site
 L'agent site est le dernier à être appelé. Il crée l'interface Streamlit (src/app.py), qui lance les trois étapes précédentes, et  permet d'explorer les données dans quatres onglets : Scrapping, Visualisations, Explorer, Comparaison. C'est lui qui fait l'interfaçage : le site ne contient aucune logique de scrapping ou de calcul, il ne fait que piloter les scripts écrits par les autres agents. Les données sont sauvegardées dans des formats contraints (JSON pour le scrapping, CSV pour le DataFrame, PNG pour les graphiques).
 
 
 Chaque agent vérifie au début que les fichiers dont il dépend existent, sinon il s'arrête et le signale. Le dossier src/ est vide au lancement du système : les scripts présents dans le dépôt ont été écrits par les agents. Pour relancer le système à zéro, il faut vider src/.
 
-Les skills
+# Les skills
 Les skills donnent aux agents la documentation et les exemples dont ils ont besoin, sans qu'ils aient à tout deviner. Ils sont dans .vibe/skills/.
 
 Skill	
@@ -35,6 +35,9 @@ matplotlib	=> Création des graphiques en PNG
 seaborn	=> Graphiques statistiques 
 streamlit => Création de l'interface (onglets, affichage des images, des logs et des graphiques)
 
+# Utilisation de LLM
+
+Dans le cadre de la création de ce système agentique, outre son utilisation à travers les sous-agents, le LLM m'a permis de corriger les chemins érronés, ainsi que tournures de phrase, ou consignes mal-comprises par les sous-agents. ces corrections n'ont pas été faites sans vérification, mais certains éléments des sous-agents et skills sont donc écrit par le LLM (mais vérifiés par mes soins.) 
 
 # Structure du projet Pokédex
 
@@ -105,4 +108,4 @@ dmpython/
 ```
 
 PS: il est vrai que le DM portait déjà sur Pokémon, mais réutiliser le même thème pour le système agentique me permet de créer autour d'une de mes passions. En parlant de cela, quel est votre premier Starter mais surtout le meilleur starter (coeur sur Tortipouss de mon côté et Tortank.) 
-Je compte aussi essayé de modifier les scripts pour faire l'étude sur les légendaires et les fabuleux. (parce que Shaymin est le meilleur pokémon. )
+Je compte aussi essayer de modifier les scripts pour faire l'étude sur les légendaires et les fabuleux. (parce que Shaymin est le meilleur pokémon. )
