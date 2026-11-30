@@ -15,7 +15,7 @@ Scraper les starters (9 premiers Pokémon de chaque génération, donc les start
 
 ## Contraintes techniques
 
-- Taille : chaque script fait 300 lignes au maximum (400 pour `app.py` uniquement).
+- Taille : chaque script fait au maximum 500 lignes.
 - Réutilisabilité : chaque script se lance en ligne de commande avec des paramètres clairs (`--dossier-sortie`, `--entree`, `--sortie`) et peut aussi être importé comme module.
 - Robustesse : chaque script vérifie les chemins et les données manquantes, et affiche une erreur claire.
 - Graphiques : PNG, **300 DPI**, `figsize=(14, 10)` au minimum pour une bonne lisibilité (agrandi si besoin), valeurs annotées, starters en rouge et évolutions en bleu. Bordures noires pour les carrés de couleurs dans `couleurs_pokemon.png`.
