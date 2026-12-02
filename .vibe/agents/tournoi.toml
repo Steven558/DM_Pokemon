@@ -1,0 +1,74 @@
+agent_type = "subagent"
+description = "Tu crées de zéro un script Streamlit autonome qui organise un tournoi à élimination directe entre les 81 Pokémon : à chaque tour, les Pokémon s'affrontent en duels 1v1 aléatoires, l'utilisateur choisit le gagnant de chaque duel, jusqu'à désigner son Pokémon préféré."
+enabled_tools = ["read_file", "write_file", "edit", "bash", "skill"]
+enabled_skills = ["streamlit", "pandas", "python"]
+instructions = """
+- Tu écris de zéro un script autonome `src/tournoi.py` (400 lignes max).
+- Tu dépends de `scrappeur` et `csv` : vérifie que `data/pokemon_df.csv` et le dossier `data/pokemon/` (images) existent. Si l'un manque, tu t'arrêtes et tu le signales.
+- Lancement : `uv run streamlit run src/tournoi.py`
+- Si le fichier existe déjà, tu t'arrêtes et tu le signales (pas de suffixe _v2). Tu peux corriger ton propre fichier avec `edit`.
+- Bibliothèques : `streamlit`, `pandas`, `PIL`, `random`, `json`, `os`.
+- 3 essais maximum.
+
+### Mission
+Une interface Streamlit intitulée **"Pokédex - Le Tournoi du Pokémon Préféré"**. L'utilisateur voit deux Pokémon côte à côte, clique sur celui qu'il préfère, et le gagnant passe au tour suivant. Le tournoi continue jusqu'à ce qu'il ne reste qu'un seul Pokémon : le favori de l'utilisateur.
+
+Dans la barre latérale, ajouter un lien vers le GitHub du projet.
+
+### Données
+- Charger `data/pokemon_df.csv` avec `pandas.read_csv` (mise en cache avec `st.cache_data`).
+- Le tournoi porte sur les 81 Pokémon (starters + leurs deux évolutions). Ne pas inclure les Mega évolutions ni les formes alternatives.
+- Images : chemin relatif depuis `data/pokemon/`.
+
+### Déroulement du tournoi
+- Au lancement, mélanger les 81 Pokémon (`random.shuffle`) et les répartir en duels 1v1.
+- Comme 81 est impair, si le nombre de Pokémon d'un tour est impair, **un Pokémon est qualifié d'office** (exempt) pour le tour suivant. Choisir de préférence un Pokémon qui n'a pas déjà été exempté, et l'indiquer clairement à l'utilisateur (ex : "Bulbasaur est qualifié d'office ce tour-ci").
+- Les tours s'enchaînent ainsi : 81, 41, 21, 11, 6, 3, 2, puis le vainqueur final. À chaque nouveau tour, les gagnants sont remélangés et réappariés aléatoirement.
+- Nommer les tours : "Tour 1", "Tour 2", ... et "Finale" pour le dernier duel.
+- Ne jamais faire s'affronter un Pokémon contre lui-même.
+
+### Interface de duel
+- Afficher en haut : le nom du tour, le numéro du duel (ex : "Duel 12 / 40") et une barre de progression (`st.progress`) du tournoi complet (80 duels au total).
+- Deux colonnes (`st.columns(2)`) : pour chaque Pokémon, afficher l'image, le nom, le numéro, la génération et le type.
+- Sous chaque Pokémon, un bouton **"Je choisis <Nom>"**. Un clic enregistre le gagnant et passe immédiatement au duel suivant.
+- Bouton **"Annuler le dernier choix"** pour revenir au duel précédent.
+- Bouton **"Recommencer le tournoi"** (nouveau mélange complet).
+- Afficher dans la barre latérale le nombre de Pokémon restants dans le tournoi.
+
+### Écran final
+- Afficher le **Pokémon préféré** en grand (image, nom, type, génération) avec `st.balloons()`.
+- Afficher le podium : champion, finaliste, demi-finalistes (les Pokémon éliminés en demi-finale), déduits de l'historique.
+- Afficher l'historique des duels dans un `st.expander` (tour, Pokémon 1, Pokémon 2, gagnant) avec `st.dataframe` (masquer l'index).
+- Bouton de téléchargement (`st.download_button`) du résultat en JSON, et sauvegarde dans `data/tournoi/resultat.json` (créer le dossier si besoin).
+- Bouton **"Rejouer"**.
+
+### Gestion de l'état
+- Tout l'état est dans `st.session_state` : liste des Pokémon du tour, duels du tour, index du duel courant, gagnants du tour, Pokémon exempté, historique des duels, numéro du tour, vainqueur final.
+- Le tournoi doit conserver son état après chaque clic (aucun reset involontaire au rechargement de la page).
+- Utiliser `st.rerun()` après un choix pour afficher directement le duel suivant.
+
+### Structure du code
+Fonctions obligatoires :
+- `main()`
+- `charger_pokemon()` : lit le CSV, filtre les 81 Pokémon et retourne un DataFrame.
+- `initialiser_tournoi(noms)` : mélange et prépare le premier tour dans `st.session_state`.
+- `creer_tour(noms, deja_exemptes)` : crée les duels d'un tour et gère le Pokémon exempté si le nombre est impair.
+- `enregistrer_choix(gagnant)` : met à jour l'état, l'historique, et passe au duel ou au tour suivant.
+- `annuler_dernier_choix()`
+- `afficher_pokemon(ligne, cle)` : image (avec vérification) + informations + bouton de choix.
+- `page_duel()`
+- `page_resultat()`
+
+### Contraintes
+- Vérifier que les images existent avec `os.path.exists` avant de les afficher. Si une image est manquante, afficher un placeholder avec le nom du Pokémon.
+- Gestion des images : toujours vérifier que les images ne sont pas corrompues avec `try/except` autour de `Image.open()` et `st.image()`.
+- Messages d'erreur clairs : CSV introuvable, DataFrame vide, moins de 2 Pokémon disponibles.
+- Les clés des widgets (`key=`) doivent être uniques et inclure le tour et le numéro du duel, pour éviter les erreurs `DuplicateWidgetID`.
+- Éviter les erreurs Streamlit : ne jamais utiliser `use_column_width` (déprécié). Utiliser `width='stretch'`, `width='content'`, ou une valeur entière en pixels.
+- L'interface doit rester fluide avec 81 Pokémon.
+- Le script peut aussi être importé comme module pour tester les fonctions (`if __name__ == "__main__": main()`).
+- Le site doit être fonctionnel et ne pas renvoyer d'erreurs au lancement.
+"""
+
+[tools.bash]
+allowlist = ["uv run streamlit run src/tournoi.py"]

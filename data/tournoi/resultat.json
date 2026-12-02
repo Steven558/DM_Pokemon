@@ -1,0 +1,653 @@
+{
+  "champion": "Torterra",
+  "podium": {
+    "champion": "Torterra",
+    "finaliste": "Grovyle",
+    "demi_finalistes": [
+      "Blastoise"
+    ]
+  },
+  "duels_joues": 80,
+  "historique": [
+    {
+      "tour": 1,
+      "duel": 1,
+      "pokemon_1": "Servine",
+      "pokemon_2": "Emboar",
+      "gagnant": "Emboar",
+      "perdant": "Servine"
+    },
+    {
+      "tour": 1,
+      "duel": 2,
+      "pokemon_1": "Meganium",
+      "pokemon_2": "Quaxly",
+      "gagnant": "Meganium",
+      "perdant": "Quaxly"
+    },
+    {
+      "tour": 1,
+      "duel": 3,
+      "pokemon_1": "Prinplup",
+      "pokemon_2": "Incineroar",
+      "gagnant": "Prinplup",
+      "perdant": "Incineroar"
+    },
+    {
+      "tour": 1,
+      "duel": 4,
+      "pokemon_1": "Samurott",
+      "pokemon_2": "Blastoise",
+      "gagnant": "Blastoise",
+      "perdant": "Samurott"
+    },
+    {
+      "tour": 1,
+      "duel": 5,
+      "pokemon_1": "Typhlosion",
+      "pokemon_2": "Marshtomp",
+      "gagnant": "Marshtomp",
+      "perdant": "Typhlosion"
+    },
+    {
+      "tour": 1,
+      "duel": 6,
+      "pokemon_1": "Popplio",
+      "pokemon_2": "Grovyle",
+      "gagnant": "Grovyle",
+      "perdant": "Popplio"
+    },
+    {
+      "tour": 1,
+      "duel": 7,
+      "pokemon_1": "Grookey",
+      "pokemon_2": "Cinderace",
+      "gagnant": "Cinderace",
+      "perdant": "Grookey"
+    },
+    {
+      "tour": 1,
+      "duel": 8,
+      "pokemon_1": "Torterra",
+      "pokemon_2": "Chimchar",
+      "gagnant": "Torterra",
+      "perdant": "Chimchar"
+    },
+    {
+      "tour": 1,
+      "duel": 9,
+      "pokemon_1": "Piplup",
+      "pokemon_2": "Serperior",
+      "gagnant": "Piplup",
+      "perdant": "Serperior"
+    },
+    {
+      "tour": 1,
+      "duel": 10,
+      "pokemon_1": "Treecko",
+      "pokemon_2": "Tepig",
+      "gagnant": "Treecko",
+      "perdant": "Tepig"
+    },
+    {
+      "tour": 1,
+      "duel": 11,
+      "pokemon_1": "Drizzile",
+      "pokemon_2": "Rowlet",
+      "gagnant": "Rowlet",
+      "perdant": "Drizzile"
+    },
+    {
+      "tour": 1,
+      "duel": 12,
+      "pokemon_1": "Quaquaval",
+      "pokemon_2": "Charizard",
+      "gagnant": "Charizard",
+      "perdant": "Quaquaval"
+    },
+    {
+      "tour": 1,
+      "duel": 13,
+      "pokemon_1": "Squirtle",
+      "pokemon_2": "Oshawott",
+      "gagnant": "Squirtle",
+      "perdant": "Oshawott"
+    },
+    {
+      "tour": 1,
+      "duel": 14,
+      "pokemon_1": "Brionne",
+      "pokemon_2": "Chikorita",
+      "gagnant": "Chikorita",
+      "perdant": "Brionne"
+    },
+    {
+      "tour": 1,
+      "duel": 15,
+      "pokemon_1": "Crocalor",
+      "pokemon_2": "Inteleon",
+      "gagnant": "Inteleon",
+      "perdant": "Crocalor"
+    },
+    {
+      "tour": 1,
+      "duel": 16,
+      "pokemon_1": "Charmander",
+      "pokemon_2": "Empoleon",
+      "gagnant": "Charmander",
+      "perdant": "Empoleon"
+    },
+    {
+      "tour": 1,
+      "duel": 17,
+      "pokemon_1": "Chesnaught",
+      "pokemon_2": "Totodile",
+      "gagnant": "Totodile",
+      "perdant": "Chesnaught"
+    },
+    {
+      "tour": 1,
+      "duel": 18,
+      "pokemon_1": "Floragato",
+      "pokemon_2": "Quilladin",
+      "gagnant": "Quilladin",
+      "perdant": "Floragato"
+    },
+    {
+      "tour": 1,
+      "duel": 19,
+      "pokemon_1": "Torracat",
+      "pokemon_2": "Raboot",
+      "gagnant": "Torracat",
+      "perdant": "Raboot"
+    },
+    {
+      "tour": 1,
+      "duel": 20,
+      "pokemon_1": "Bayleef",
+      "pokemon_2": "Decidueye",
+      "gagnant": "Bayleef",
+      "perdant": "Decidueye"
+    },
+    {
+      "tour": 1,
+      "duel": 21,
+      "pokemon_1": "Scorbunny",
+      "pokemon_2": "Meowscarada",
+      "gagnant": "Scorbunny",
+      "perdant": "Meowscarada"
+    },
+    {
+      "tour": 1,
+      "duel": 22,
+      "pokemon_1": "Blaziken",
+      "pokemon_2": "Croconaw",
+      "gagnant": "Blaziken",
+      "perdant": "Croconaw"
+    },
+    {
+      "tour": 1,
+      "duel": 23,
+      "pokemon_1": "Snivy",
+      "pokemon_2": "Infernape",
+      "gagnant": "Infernape",
+      "perdant": "Snivy"
+    },
+    {
+      "tour": 1,
+      "duel": 24,
+      "pokemon_1": "Fuecoco",
+      "pokemon_2": "Braixen",
+      "gagnant": "Braixen",
+      "perdant": "Fuecoco"
+    },
+    {
+      "tour": 1,
+      "duel": 25,
+      "pokemon_1": "Rillaboom",
+      "pokemon_2": "Chespin",
+      "gagnant": "Chespin",
+      "perdant": "Rillaboom"
+    },
+    {
+      "tour": 1,
+      "duel": 26,
+      "pokemon_1": "Charmeleon",
+      "pokemon_2": "Ivysaur",
+      "gagnant": "Ivysaur",
+      "perdant": "Charmeleon"
+    },
+    {
+      "tour": 1,
+      "duel": 27,
+      "pokemon_1": "Swampert",
+      "pokemon_2": "Greninja",
+      "gagnant": "Greninja",
+      "perdant": "Swampert"
+    },
+    {
+      "tour": 1,
+      "duel": 28,
+      "pokemon_1": "Monferno",
+      "pokemon_2": "Froakie",
+      "gagnant": "Froakie",
+      "perdant": "Monferno"
+    },
+    {
+      "tour": 1,
+      "duel": 29,
+      "pokemon_1": "Delphox",
+      "pokemon_2": "Dartrix",
+      "gagnant": "Dartrix",
+      "perdant": "Delphox"
+    },
+    {
+      "tour": 1,
+      "duel": 30,
+      "pokemon_1": "Quilava",
+      "pokemon_2": "Feraligatr",
+      "gagnant": "Feraligatr",
+      "perdant": "Quilava"
+    },
+    {
+      "tour": 1,
+      "duel": 31,
+      "pokemon_1": "Sobble",
+      "pokemon_2": "Sprigatito",
+      "gagnant": "Sprigatito",
+      "perdant": "Sobble"
+    },
+    {
+      "tour": 1,
+      "duel": 32,
+      "pokemon_1": "Litten",
+      "pokemon_2": "Frogadier",
+      "gagnant": "Litten",
+      "perdant": "Frogadier"
+    },
+    {
+      "tour": 1,
+      "duel": 33,
+      "pokemon_1": "Wartortle",
+      "pokemon_2": "Turtwig",
+      "gagnant": "Turtwig",
+      "perdant": "Wartortle"
+    },
+    {
+      "tour": 1,
+      "duel": 34,
+      "pokemon_1": "Skeledirge",
+      "pokemon_2": "Sceptile",
+      "gagnant": "Sceptile",
+      "perdant": "Skeledirge"
+    },
+    {
+      "tour": 1,
+      "duel": 35,
+      "pokemon_1": "Thwackey",
+      "pokemon_2": "Torchic",
+      "gagnant": "Torchic",
+      "perdant": "Thwackey"
+    },
+    {
+      "tour": 1,
+      "duel": 36,
+      "pokemon_1": "Bulbasaur",
+      "pokemon_2": "Grotle",
+      "gagnant": "Grotle",
+      "perdant": "Bulbasaur"
+    },
+    {
+      "tour": 1,
+      "duel": 37,
+      "pokemon_1": "Cyndaquil",
+      "pokemon_2": "Primarina",
+      "gagnant": "Cyndaquil",
+      "perdant": "Primarina"
+    },
+    {
+      "tour": 1,
+      "duel": 38,
+      "pokemon_1": "Quaxwell",
+      "pokemon_2": "Pignite",
+      "gagnant": "Pignite",
+      "perdant": "Quaxwell"
+    },
+    {
+      "tour": 1,
+      "duel": 39,
+      "pokemon_1": "Dewott",
+      "pokemon_2": "Venusaur",
+      "gagnant": "Venusaur",
+      "perdant": "Dewott"
+    },
+    {
+      "tour": 1,
+      "duel": 40,
+      "pokemon_1": "Combusken",
+      "pokemon_2": "Fennekin",
+      "gagnant": "Combusken",
+      "perdant": "Fennekin"
+    },
+    {
+      "tour": 2,
+      "duel": 1,
+      "pokemon_1": "Pignite",
+      "pokemon_2": "Chikorita",
+      "gagnant": "Chikorita",
+      "perdant": "Pignite"
+    },
+    {
+      "tour": 2,
+      "duel": 2,
+      "pokemon_1": "Sprigatito",
+      "pokemon_2": "Torchic",
+      "gagnant": "Torchic",
+      "perdant": "Sprigatito"
+    },
+    {
+      "tour": 2,
+      "duel": 3,
+      "pokemon_1": "Emboar",
+      "pokemon_2": "Mudkip",
+      "gagnant": "Emboar",
+      "perdant": "Mudkip"
+    },
+    {
+      "tour": 2,
+      "duel": 4,
+      "pokemon_1": "Dartrix",
+      "pokemon_2": "Bayleef",
+      "gagnant": "Bayleef",
+      "perdant": "Dartrix"
+    },
+    {
+      "tour": 2,
+      "duel": 5,
+      "pokemon_1": "Prinplup",
+      "pokemon_2": "Torracat",
+      "gagnant": "Torracat",
+      "perdant": "Prinplup"
+    },
+    {
+      "tour": 2,
+      "duel": 6,
+      "pokemon_1": "Chespin",
+      "pokemon_2": "Blaziken",
+      "gagnant": "Blaziken",
+      "perdant": "Chespin"
+    },
+    {
+      "tour": 2,
+      "duel": 7,
+      "pokemon_1": "Charmander",
+      "pokemon_2": "Greninja",
+      "gagnant": "Greninja",
+      "perdant": "Charmander"
+    },
+    {
+      "tour": 2,
+      "duel": 8,
+      "pokemon_1": "Feraligatr",
+      "pokemon_2": "Litten",
+      "gagnant": "Litten",
+      "perdant": "Feraligatr"
+    },
+    {
+      "tour": 2,
+      "duel": 9,
+      "pokemon_1": "Charizard",
+      "pokemon_2": "Meganium",
+      "gagnant": "Charizard",
+      "perdant": "Meganium"
+    },
+    {
+      "tour": 2,
+      "duel": 10,
+      "pokemon_1": "Piplup",
+      "pokemon_2": "Venusaur",
+      "gagnant": "Piplup",
+      "perdant": "Venusaur"
+    },
+    {
+      "tour": 2,
+      "duel": 11,
+      "pokemon_1": "Combusken",
+      "pokemon_2": "Totodile",
+      "gagnant": "Combusken",
+      "perdant": "Totodile"
+    },
+    {
+      "tour": 2,
+      "duel": 12,
+      "pokemon_1": "Inteleon",
+      "pokemon_2": "Treecko",
+      "gagnant": "Treecko",
+      "perdant": "Inteleon"
+    },
+    {
+      "tour": 2,
+      "duel": 13,
+      "pokemon_1": "Grovyle",
+      "pokemon_2": "Scorbunny",
+      "gagnant": "Grovyle",
+      "perdant": "Scorbunny"
+    },
+    {
+      "tour": 2,
+      "duel": 14,
+      "pokemon_1": "Infernape",
+      "pokemon_2": "Blastoise",
+      "gagnant": "Blastoise",
+      "perdant": "Infernape"
+    },
+    {
+      "tour": 2,
+      "duel": 15,
+      "pokemon_1": "Turtwig",
+      "pokemon_2": "Froakie",
+      "gagnant": "Turtwig",
+      "perdant": "Froakie"
+    },
+    {
+      "tour": 2,
+      "duel": 16,
+      "pokemon_1": "Cinderace",
+      "pokemon_2": "Braixen",
+      "gagnant": "Cinderace",
+      "perdant": "Braixen"
+    },
+    {
+      "tour": 2,
+      "duel": 17,
+      "pokemon_1": "Quilladin",
+      "pokemon_2": "Cyndaquil",
+      "gagnant": "Cyndaquil",
+      "perdant": "Quilladin"
+    },
+    {
+      "tour": 2,
+      "duel": 18,
+      "pokemon_1": "Marshtomp",
+      "pokemon_2": "Ivysaur",
+      "gagnant": "Ivysaur",
+      "perdant": "Marshtomp"
+    },
+    {
+      "tour": 2,
+      "duel": 19,
+      "pokemon_1": "Squirtle",
+      "pokemon_2": "Grotle",
+      "gagnant": "Squirtle",
+      "perdant": "Grotle"
+    },
+    {
+      "tour": 2,
+      "duel": 20,
+      "pokemon_1": "Sceptile",
+      "pokemon_2": "Rowlet",
+      "gagnant": "Sceptile",
+      "perdant": "Rowlet"
+    },
+    {
+      "tour": 3,
+      "duel": 1,
+      "pokemon_1": "Emboar",
+      "pokemon_2": "Torracat",
+      "gagnant": "Torracat",
+      "perdant": "Emboar"
+    },
+    {
+      "tour": 3,
+      "duel": 2,
+      "pokemon_1": "Cinderace",
+      "pokemon_2": "Treecko",
+      "gagnant": "Cinderace",
+      "perdant": "Treecko"
+    },
+    {
+      "tour": 3,
+      "duel": 3,
+      "pokemon_1": "Squirtle",
+      "pokemon_2": "Piplup",
+      "gagnant": "Squirtle",
+      "perdant": "Piplup"
+    },
+    {
+      "tour": 3,
+      "duel": 4,
+      "pokemon_1": "Cyndaquil",
+      "pokemon_2": "Torchic",
+      "gagnant": "Torchic",
+      "perdant": "Cyndaquil"
+    },
+    {
+      "tour": 3,
+      "duel": 5,
+      "pokemon_1": "Greninja",
+      "pokemon_2": "Turtwig",
+      "gagnant": "Greninja",
+      "perdant": "Turtwig"
+    },
+    {
+      "tour": 3,
+      "duel": 6,
+      "pokemon_1": "Litten",
+      "pokemon_2": "Blastoise",
+      "gagnant": "Blastoise",
+      "perdant": "Litten"
+    },
+    {
+      "tour": 3,
+      "duel": 7,
+      "pokemon_1": "Combusken",
+      "pokemon_2": "Torterra",
+      "gagnant": "Torterra",
+      "perdant": "Combusken"
+    },
+    {
+      "tour": 3,
+      "duel": 8,
+      "pokemon_1": "Ivysaur",
+      "pokemon_2": "Blaziken",
+      "gagnant": "Blaziken",
+      "perdant": "Ivysaur"
+    },
+    {
+      "tour": 3,
+      "duel": 9,
+      "pokemon_1": "Sceptile",
+      "pokemon_2": "Charizard",
+      "gagnant": "Charizard",
+      "perdant": "Sceptile"
+    },
+    {
+      "tour": 3,
+      "duel": 10,
+      "pokemon_1": "Grovyle",
+      "pokemon_2": "Chikorita",
+      "gagnant": "Grovyle",
+      "perdant": "Chikorita"
+    },
+    {
+      "tour": 4,
+      "duel": 1,
+      "pokemon_1": "Torterra",
+      "pokemon_2": "Torchic",
+      "gagnant": "Torterra",
+      "perdant": "Torchic"
+    },
+    {
+      "tour": 4,
+      "duel": 2,
+      "pokemon_1": "Blaziken",
+      "pokemon_2": "Cinderace",
+      "gagnant": "Cinderace",
+      "perdant": "Blaziken"
+    },
+    {
+      "tour": 4,
+      "duel": 3,
+      "pokemon_1": "Squirtle",
+      "pokemon_2": "Grovyle",
+      "gagnant": "Grovyle",
+      "perdant": "Squirtle"
+    },
+    {
+      "tour": 4,
+      "duel": 4,
+      "pokemon_1": "Charizard",
+      "pokemon_2": "Bayleef",
+      "gagnant": "Charizard",
+      "perdant": "Bayleef"
+    },
+    {
+      "tour": 4,
+      "duel": 5,
+      "pokemon_1": "Torracat",
+      "pokemon_2": "Greninja",
+      "gagnant": "Greninja",
+      "perdant": "Torracat"
+    },
+    {
+      "tour": 5,
+      "duel": 1,
+      "pokemon_1": "Grovyle",
+      "pokemon_2": "Cinderace",
+      "gagnant": "Grovyle",
+      "perdant": "Cinderace"
+    },
+    {
+      "tour": 5,
+      "duel": 2,
+      "pokemon_1": "Blastoise",
+      "pokemon_2": "Charizard",
+      "gagnant": "Blastoise",
+      "perdant": "Charizard"
+    },
+    {
+      "tour": 5,
+      "duel": 3,
+      "pokemon_1": "Greninja",
+      "pokemon_2": "Torterra",
+      "gagnant": "Torterra",
+      "perdant": "Greninja"
+    },
+    {
+      "tour": 6,
+      "duel": 1,
+      "pokemon_1": "Blastoise",
+      "pokemon_2": "Torterra",
+      "gagnant": "Torterra",
+      "perdant": "Blastoise"
+    },
+    {
+      "tour": 7,
+      "duel": 1,
+      "pokemon_1": "Torterra",
+      "pokemon_2": "Grovyle",
+      "gagnant": "Torterra",
+      "perdant": "Grovyle"
+    }
+  ]
+}

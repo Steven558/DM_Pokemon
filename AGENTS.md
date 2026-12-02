@@ -1,7 +1,7 @@
 # Création système agentique : Pokédex (starters et premières évolutions)
 
-Scraper les starters (9 premiers Pokémon de chaque génération, donc les starters et leurs deux évolutions soit 81 pokémons.) depuis https://pokemondb.net/pokedex/all, puis les étudier avec quatre agents successifs : scraping, DataFrame, visualisation, site Streamlit. Le système démarre de zéro : aucun script n'existe au départ, chaque agent écrit le sien.
- Chaque agent écrit un script python dans 'src/'. L'agent `csv` s'appuie sur les données de `scrappeur`, `visualisation` sur le CSV de `csv`, et `site` sur les trois scripts précédents.
+Scraper les starters (9 premiers Pokémon de chaque génération, donc les starters et leurs deux évolutions soit 81 pokémons.) depuis https://pokemondb.net/pokedex/all, puis les étudier avec cinqs agents successifs : scraping, DataFrame, visualisation, site Streamlit et tournoi avec Streamlit. Le système démarre de zéro : aucun script n'existe au départ, chaque agent écrit le sien.
+ Chaque agent écrit un script python dans 'src/'. L'agent `csv` s'appuie sur les données de `scrappeur`, `visualisation` sur le CSV de `csv`, `site` et `tournoi` sur les trois scripts précédents.
 
 ## Règles
 
@@ -58,12 +58,23 @@ Scraper les starters (9 premiers Pokémon de chaque génération, donc les start
   - Les scripts sont lancés avec `subprocess` et leurs logs sont affichés dans l'interface.
   - Vérifier que les images existent avant de les afficher.
 
+## agent `tournoi`
+- **Mission** : Créer une interface **Streamlit** qui lance un tournoi pour
+découvrir le pokémon préféré de l'utilisateur.
+- **Exigences** :
+  - Ce tournoi se déroule en plusieurs tours et qu'il n'y a pas d'erreur
+  fatale. 
+  - Les scripts sont lancés avec `subprocess` et leurs logs sont affichés dans l'interface.
+  - Vérifier que les images existent avant de les afficher.
+
 ## Ordre d'exécution
 
 1. L'agent `scrappeur` se lance en premier.
 2. L'agent `csv` se lance dès que `scrappeur` a terminé.
 3. L'agent `visualisation` se lance dès que `csv` a terminé.
-4. L'agent `site` se lance en dernier, une fois que les trois autres ont terminé.
+4. L'agent `site` se lance dès que `visualisation` a terminé.
+5. L'agent `tournoi` se lance en dernier, une fois que tous les autres
+agents ont terminé. 
 
 ## Repères
 
@@ -80,6 +91,8 @@ Scraper les starters (9 premiers Pokémon de chaque génération, donc les start
 | `csv` | `src/create_dataframe.py` | `data/pokemon_df.csv` |
 | `visualisation` | `src/visualise_pokemon.py` | 6 PNG dans `data/visualisations/` |
 | `site` | `src/app.py` | Aucun (interface Streamlit) |
+| `tournoi` | `src/tournoi.py` | Aucun (interface Streamlit) |
+
 
 ## Formats d'échange (colonnes minimales)
 

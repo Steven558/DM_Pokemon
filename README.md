@@ -1,6 +1,6 @@
 # Les starters dans pokémon
 
-Le but de ce système agentique est de faire tourner 4 sous-agents, pour créer un site complet autour des pokémons, plus particulièrement des starters et leurs évolutions. Le site produit permet d'afficher des graphiques, la liste des pokémons ainsi que leur photo, et enfin un comparateur de taille et de poids.
+Le but de ce système agentique est de faire tourner 5 sous-agents, pour créer deux sites complets autour des pokémons, plus particulièrement des starters et leurs évolutions. Le premier site produit permet d'afficher des graphiques, la liste des pokémons ainsi que leur photo, et enfin un comparateur de taille et de poids.Le second site produit permet à l'utilisateur de découvrir son pokémon préféré. 
 
 # Les agents
 
@@ -16,7 +16,11 @@ Agent visualisation
 L'agent visualisation lit le CSV produit par l'agent csv et génère les graphiques dans data/visualisations/ à partir d'un script (src/visualise_pokemon.py) : régression de la taille selon le poids, poids des starters selon leurs types, trois plus grands et trois plus gros pokémons, répartition des types, couleurs des pokémons. Il est séparé de l'agent csv parce que les graphiques demandent beaucoup d'itérations (lisibilité, couleurs, annotations) : je peux les refaire autant de fois que nécessaire sans refaire le scrapping ni le DataFrame.
 
 Agent site
-L'agent site est le dernier à être appelé. Il crée l'interface Streamlit (src/app.py), qui lance les trois étapes précédentes, et  permet d'explorer les données dans quatres onglets : Scrapping, Visualisations, Explorer, Comparaison. C'est lui qui fait l'interfaçage : le site ne contient aucune logique de scrapping ou de calcul, il ne fait que piloter les scripts écrits par les autres agents. Les données sont sauvegardées dans des formats contraints (JSON pour le scrapping, CSV pour le DataFrame, PNG pour les graphiques).
+L'agent site est appelé après l'agent visualisation. Il crée l'interface Streamlit (src/app.py), qui lance les trois étapes précédentes, et  permet d'explorer les données dans quatres onglets : Scrapping, Visualisations, Explorer, Comparaison. C'est lui qui fait l'interfaçage : le site ne contient aucune logique de scrapping ou de calcul, il ne fait que piloter les scripts écrits par les autres agents. Les données sont sauvegardées dans des formats contraints (JSON pour le scrapping, CSV pour le DataFrame, PNG pour les graphiques).
+
+Agent tournoi
+L'Agent tournoi est appelé en dernier. IL crée une interface Streamlit (src/tournoi.py) qui récupère les fichiers PNG. Ce script ne contient aucune logique de scrapping ou de calcul, il ne fait que produire une inferface Streamlit. Un tournoi est crée où les 81 pokémons s'affrontent pour pour découvrir le grand gagnant (et le pokémon préféré de l'utilisateur.) Ce tournoi peut être refait, puisque les résultats sont gardé entre chaque partie, pour une réutilisabilité complète.
+
 
 
 Chaque agent vérifie au début que les fichiers dont il dépend existent, sinon il s'arrête et le signale. Le dossier src/ est vide au lancement du système : les scripts présents dans le dépôt ont été écrits par les agents. Pour relancer le système à zéro, il faut vider src/.
@@ -88,21 +92,26 @@ dmpython/
 │   │   ├── starters_metadata.json
 │   │   ├── pokemon_df.csv
 │   │   └── [81 fichiers HTML/PNG des Pokémon starters et leurs évolutions]
-│   └── visualisations/
-│       ├── couleurs_pokemon.png
-│       ├── poids_starters_types.png
-│       ├── regression_taille_poids.png
-│       ├── top3_taille_poids.png
-│       └── types.png
+│   |── visualisations/
+│   |    ├── couleurs_pokemon.png
+│   |    ├── poids_starters_types.png
+│   |    ├── regression_taille_poids.png
+│   |    ├── top3_taille_poids.png
+│   |    └── types.png
+|   |
+|   └── tournoi/
+|        └── résultats.json
+|
 ├── pokemon/  [fichiers HTML/PNG des pokémons de dm_python_s1.ipynb]
 └── src/
     ├── app.py
     ├── create_dataframe.py
     ├── scrap_starters.py
     ├── visualise_pokemon.py
+    ├── tournoi.py
     └── dmpython/
         └── __init__.py
 ```
 
-PS: il est vrai que le DM portait déjà sur Pokémon, mais réutiliser le même thème pour le système agentique me permet de créer autour d'une de mes passions. En parlant de cela, quel est votre premier Starter mais surtout le meilleur starter (coeur sur Tortipouss de mon côté et Tortank.) 
+PS: il est vrai que le DM portait déjà sur Pokémon, mais réutiliser le même thème pour le système agentique me permet de créer autour d'une de mes passions. En parlant de cela, quel est votre premier Starter mais surtout le meilleur starter (coeur sur Torterra de mon côté et Tortank.) Pour le savoir, src/tournoi.py, vous aidera à faire votre choix.  
 Je compte aussi essayé de modifier les scripts pour faire l'étude sur les légendaires et les fabuleux. (parce que Shaymin est le meilleur pokémon. )
