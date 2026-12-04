@@ -29,13 +29,14 @@ Les skills donnent aux agents la documentation et les exemples dont ils ont beso
 
 Skill	
 python	est utilisé par tous => Rappelle les bases vues en cours (structures, fichiers, regex, pandas) ; le dossier reference/ contient les notebooks du cours et le DM, dont les fonctions sont réutilisées
-requests	scrappeur	Requêtes HTTP : timeout, User-Agent, vérification du code 200
+requests =>	Requêtes HTTP : timeout, User-Agent, vérification du code 200
 bs4	=> extraction des champs dans le HTML (nom, types, taille, poids, texte, image)
 pandas-tuto	=> Construction et nettoyage du DataFrame et export en CSV
 numpy => Calculs sur les pixels pour les couleurs
 pil	=> Ouverture des images et  extraction des couleurs dominantes
 matplotlib	=> Création des graphiques en PNG
 seaborn	=> Graphiques statistiques 
+Pour Matplolib et Seaborn, je demande au sous-agent Visualisation d'utiliser les deux selon les besoins. 
 streamlit => Création de l'interface (onglets, affichage des images, des logs et des graphiques)
 
 # Utilisation de LLM
